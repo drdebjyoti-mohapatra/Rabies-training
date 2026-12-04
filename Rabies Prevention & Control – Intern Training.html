@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rabies Prevention & Control – Intern Training, SJMCH Puri</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mut:#5d6677;--pri:#0f6b5c;--pri2:#e1f3ef;--bd:#dde1e8;--ok:#1b7f3b;--bad:#b3261e;--lock:#8a93a3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b212a;--tx:#e8ebf0;--mut:#9aa4b5;--pri:#4fc3ae;--pri2:#173a35;--bd:#2c3542;--ok:#5fd183;--bad:#ff8a80;--lock:#6c7686}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b212a;--tx:#e8ebf0;--mut:#9aa4b5;--pri:#4fc3ae;--pri2:#173a35;--bd:#2c3542;--ok:#5fd183;--bad:#ff8a80;--lock:#6c7686}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.35rem;margin:.2em 0}h2{font-size:1.2rem;margin:.2em 0 .6em}h3{font-size:1rem;margin:0 0 .3em;color:var(--pri)}
+.sub{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:10px 0}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.day{display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.day[disabled]{cursor:not-allowed;opacity:.65}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font-weight:700}
+.tag{margin-left:auto;font-size:.8rem;color:var(--mut);white-space:nowrap}.tag.ok{color:var(--ok);font-weight:600}
+button.b{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.g{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.reveal{display:none;margin-top:8px;padding:8px 10px;background:var(--pri2);border-radius:8px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}.opt.right{border-color:var(--ok);background:var(--pri2)}.opt.wrong{border-color:var(--bad)}
+.fb{font-size:.9rem;margin-top:6px;color:var(--mut)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--pri2);color:var(--pri);font-size:.78rem;font-weight:600}
+.warn{border-left:4px solid var(--bad)}
+.foot{font-size:.8rem;color:var(--mut);margin:20px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+</style></head><body><main>
+<div class="sub">Sri Jagannath Medical College & Hospital, Puri · Intern Training</div>
+<h1>Rabies Prevention & Control</h1>
+<div class="card"><div id="prog" class="sub"></div><div class="bar"><i id="pb" style="width:0"></i></div><div id="startinfo" class="sub"></div></div>
+<div id="view"></div>
+<p class="foot">Educational material for interns, aligned with WHO and India’s National Rabies Control Programme (NRCP) guidance. Always check the latest national guidelines and your hospital protocol before managing a real patient.</p>
+</main>
+<script>
+// ===== COORDINATOR SETTINGS =====
+// Leave blank so each intern’s Day 1 starts on their first visit, or set a common date e.g. "2026-12-07".
+const PROGRAM_START = "";
+// Open the link with #preview at the end to unlock all days for checking.
+// ================================
+const D=[
+{t:"Rabies basics & the burden in India",sum:"Agent, transmission, incubation, why it matters",
+learn:[["Why it matters","Rabies is almost 100% fatal once symptoms appear, yet 100% preventable with timely wound care, vaccine and immunoglobulin. India bears roughly a third of global rabies deaths, and children are the most affected."],
+["Source & agent","The Lyssavirus (family Rhabdoviridae) is carried in saliva. Over 95% of human cases in India follow a dog bite; cats, monkeys, jackals, mongooses and bats can also transmit. Bites, scratches, and licks on broken skin or mucous membranes are all exposures."],
+["Pathogenesis & incubation","The virus travels along peripheral nerves to the CNS; it is not spread through the blood early on, which is why PEP works. Incubation is usually 1–3 months but ranges from days to over a year; it is shorter with bites on the face, head and neck, with deep or multiple wounds."]],
+think:[["A 6-year-old was bitten on the face 2 days ago. Is there time to wait and watch the child?","No. Face and head bites have the shortest incubation, so PEP must start immediately, not after waiting for symptoms."],["Why is there no role for ‘waiting for symptoms’ in rabies?","Once symptoms begin the disease is virtually always fatal. Prevention before symptoms is the only effective strategy."]],
+quiz:[{q:"Which animal causes the majority of human rabies in India?",o:["Monkeys","Dogs","Bats","Cats"],a:1,e:"Dogs account for over 95% of human rabies cases in India."},
+{q:"After the onset of clinical rabies, the outcome is:",o:["Usually curable with antivirals","Curable with early ICU care","Virtually always fatal","Self-limiting"],a:2,e:"Rabies is nearly 100% fatal after symptoms appear."},
+{q:"The rabies virus reaches the brain mainly via:",o:["Peripheral nerves","Blood stream","Lymphatics only","Respiratory tract"],a:0,e:"It ascends peripheral nerves, giving a window for PEP."}]},
+{t:"Exposure categories & wound management",sum:"WHO categories I–III and first aid",
+learn:[["WHO categories",`<div class="scroll"><table><tr><th>Category</th><th>Exposure</th><th>Action</th></tr><tr><td>I</td><td>Touching/feeding, licks on intact skin</td><td>Wash hands; no PEP</td></tr><tr><td>II</td><td>Nibbling of uncovered skin, minor scratches without bleeding</td><td>Wound care + vaccine</td></tr><tr><td>III</td><td>Transdermal bites/scratches (bleeding), licks on broken skin or mucosa, bat exposure</td><td>Wound care + vaccine + RIG</td></tr></table></div>`],
+["Immediate wound care","Wash the wound with soap and running water for at least 15 minutes, then apply povidone-iodine or alcohol. This alone markedly reduces risk. Do not apply chilli, turmeric, oil or lime."],
+["Dos and don’ts","Avoid suturing; if unavoidable (e.g. a gaping facial wound), suture loosely only after RIG infiltration. Give tetanus prophylaxis and antibiotics as indicated. Never delay PEP while waiting for the biting animal’s 10-day observation in Category III exposure."]],
+think:[["A child’s hand was licked by a pet dog; the skin is intact. Category?","Category I. Wash with soap and water; no PEP needed."],["A stray dog scratched an adult’s leg and it bled. Category?","Category III. A bleeding scratch is a transdermal exposure: wound care, vaccine and RIG."]],
+quiz:[{q:"Minimum duration of washing a bite wound with soap and running water:",o:["1 minute","5 minutes","15 minutes","60 minutes"],a:2,e:"At least 15 minutes."},
+{q:"Which exposure is Category III?",o:["Licks on intact skin","Minor non-bleeding scratch","Bite that breaks the skin","Touching a dog"],a:2,e:"Transdermal bites are Category III."},
+{q:"Which should NOT be applied to the wound?",o:["Povidone-iodine","Soap and water","Green chilli paste or turmeric","Alcohol"],a:2,e:"Irritants and home remedies delay proper care and may introduce infection."}]},
+{t:"Post-exposure prophylaxis: anti-rabies vaccine",sum:"Schedules, sites and common errors",
+learn:[["Vaccine type","Use only cell-culture or purified embryonated-egg vaccines (CCV/PCECV). Nerve-tissue vaccines are obsolete and unsafe."],
+["Schedules (NRCP)","<b>IM Essen:</b> 1 dose on days 0, 3, 7, 14 and 28 (5 visits). <b>Intradermal (ID):</b> 0.1 mL at two sites on days 0, 3, 7 and 28. Day 0 is the day of the first dose, not the day of the bite."],
+["Site & technique","Adults and older children: deltoid. Infants and young children: anterolateral thigh. Never the gluteal region, since absorption is poor and failures are reported. If a dose is delayed, continue the schedule; do not restart."]],
+think:[["A patient missed the day-14 dose and returns on day 17. Restart?","No. Give the dose the same day and continue the schedule, with the remaining dose(s) timed relative to the original plan."],["Why is the gluteal route avoided?","Fat tissue gives poor immune response and can cause vaccine failure."]],
+quiz:[{q:"How many IM doses are in the Essen regimen?",o:["3","4","5","7"],a:2,e:"Days 0, 3, 7, 14, 28 = 5 doses."},
+{q:"Preferred IM site in an adult:",o:["Gluteus","Deltoid","Abdomen","Calf"],a:1,e:"Deltoid; the gluteal route is not recommended."},
+{q:"Day 0 refers to:",o:["Day of the bite","Day of the first vaccine dose","Day symptoms start","Day of the wound wash"],a:1,e:"Count starts at the first dose."}]},
+{t:"Rabies immunoglobulin (RIG)",sum:"Dose, infiltration, timing and safety",
+learn:[["Who needs RIG","All Category III exposures, and Category II in immunocompromised patients. Not needed in those who have previously completed a full PrEP/PEP course."],
+["Dose","Human RIG (HRIG) 20 IU/kg; equine RIG (ERIG) up to 40 IU/kg. Do not exceed the calculated dose, since excess suppresses the vaccine’s antibody response."],
+["How to give it","Infiltrate as much as anatomically possible into and around all wounds (dilute in sterile saline if the volume is small). Give any remainder IM at a site away from the vaccine. Give with the first vaccine dose; if missed, RIG can be given up to day 7. After day 7 it is not indicated."],
+["Safety","Keep adrenaline ready when giving ERIG. Routine skin testing is not a reliable predictor of reaction."]],
+think:[["A 50 kg adult, Category III bite. How much HRIG?","20 IU/kg × 50 = 1000 IU."],["Day 5: a Category III patient had only the vaccine on day 0. RIG?","Yes. It can still be given up to day 7."]],
+quiz:[{q:"HRIG dose:",o:["10 IU/kg","20 IU/kg","40 IU/kg","100 IU/kg"],a:1,e:"HRIG is 20 IU/kg; ERIG up to 40 IU/kg."},
+{q:"RIG should mainly be:",o:["Given IM in the gluteus only","Infiltrated into and around the wounds","Given orally","Mixed with the vaccine in one syringe"],a:1,e:"Local infiltration neutralises virus at the site."},
+{q:"Latest day after starting vaccine that RIG is still indicated:",o:["Day 3","Day 7","Day 14","Day 28"],a:1,e:"Up to day 7."}]},
+{t:"Pre-exposure prophylaxis, clinical care & community control",sum:"PrEP, nursing the patient, dog vaccination",
+learn:[["Pre-exposure prophylaxis (PrEP)","Offered to high-risk groups: veterinarians, animal handlers, rabies lab staff and others. Schedule: days 0, 7 and 21 or 28. Previously vaccinated persons exposed later need only booster doses, with no RIG."],
+["Clinical rabies","Furious form (≈80%): hydrophobia, aerophobia, agitation, hypersalivation. Paralytic form: ascending flaccid weakness. Care is supportive and palliative in a quiet side room; staff use standard precautions (gloves, gown, mask, eye protection) and are advised wound-care and PEP if saliva exposure occurs."],
+["Community control","Mass dog vaccination of at least 70% of the dog population is the most effective measure, together with sterilisation (ABC programme), responsible pet ownership, public awareness and bite-case surveillance. India’s national action plan (NAPRE) aims to eliminate dog-mediated human rabies by 2030."]],
+think:[["Who in this hospital is at higher risk and could consider PrEP?","Staff working in ARV/ER clinics, rabies/infectious disease wards and lab workers handling rabies samples."],["Why is vaccinating dogs more effective than treating bite victims?","It stops transmission at the source, which protects everyone and reduces PEP costs."]],
+quiz:[{q:"Target dog vaccination coverage to interrupt transmission:",o:["At least 20%","At least 40%","At least 70%","100% only"],a:2,e:"Around 70% coverage breaks transmission."},
+{q:"Hydrophobia and aerophobia are typical of:",o:["Paralytic rabies","Furious rabies","Tetanus only","Botulism"],a:1,e:"Classic spasms with water/air are seen in furious rabies."},
+{q:"A previously fully vaccinated person gets a new bite. Management:",o:["Full PEP plus RIG","Booster vaccine doses, no RIG","No treatment","Only antibiotics"],a:1,e:"Boosters only; RIG is not needed."}]}
+];
+const $=s=>document.querySelector(s),KEY="rabies_sjmch_v1";
+let S={start:null,done:{},sc:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+if(PROGRAM_START)S.start=PROGRAM_START;else if(!S.start)S.start=iso(new Date());
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+save();
+const prev=()=>location.hash==="#preview";
+function elapsed(){const t=new Date();t.setHours(0,0,0,0);return Math.floor((t-parse(S.start))/864e5)}
+const unlocked=i=>prev()||i<=elapsed();
+const fmt=i=>{const d=parse(S.start);d.setDate(d.getDate()+i);return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})};
+function home(){
+const n=Object.keys(S.done).length;
+$("#prog").textContent=n+" of "+D.length+" days completed";$("#pb").style.width=(n/D.length*100)+"%";
+$("#startinfo").textContent="Programme start: "+fmt(0)+". One new topic unlocks each day."+(prev()?" (Preview mode: all days open)":"");
+$("#view").innerHTML=`<div class="card"><b>How it works</b><br><span class="sub">Read the short notes, try the “think first” prompts, then take the quiz. Score at least 2 of 3 to complete the day. Come back tomorrow for the next topic.</span></div>`+D.map((d,i)=>{
+const u=unlocked(i),dn=S.done[i];
+return `<button class="card day" ${u?"":"disabled"} data-i="${i}"><div class="num">${u?i+1:"🔒"}</div><div><b>Day ${i+1}: ${d.t}</b><div class="sub">${d.sum}</div></div><div class="tag ${dn?"ok":""}">${dn?"✓ Completed":u?"Open":"Unlocks "+fmt(i)}</div></button>`}).join("");
+document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{if(!b.disabled)open(+b.dataset.i)});
+}
+function open(i){
+const d=D[i];scrollTo(0,0);
+let h=`<button class="g" id="back">← All days</button><h2 style="margin-top:12px">Day ${i+1}: ${d.t}</h2>`;
+h+=d.learn.map(([a,b])=>`<div class="card"><h3>${a}</h3><div>${b}</div></div>`).join("");
+h+=`<h3 style="margin-top:18px">Think first</h3>`+d.think.map(([q,a],k)=>`<div class="card"><div>${q}</div><button class="g rv" data-k="${k}" style="margin-top:8px">Show answer</button><div class="reveal" id="rv${k}">${a}</div></div>`).join("");
+h+=`<h3 style="margin-top:18px">Quiz <span class="pill">pass: 2 of 3</span></h3><div id="quiz">`+d.quiz.map((q,k)=>`<div class="card" data-k="${k}"><b>${k+1}. ${q.q}</b>`+q.o.map((o,j)=>`<button class="opt" data-k="${k}" data-j="${j}">${o}</button>`).join("")+`<div class="fb" id="fb${k}"></div></div>`).join("")+`</div><button class="b" id="sub">Submit quiz</button><div id="res"></div>`;
+$("#view").innerHTML=h;
+$("#back").onclick=home;
+document.querySelectorAll(".rv").forEach(b=>b.onclick=()=>{const r=$("#rv"+b.dataset.k);r.style.display="block";b.style.display="none"});
+const pick={};
+document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if($("#sub").dataset.l)return;const k=b.dataset.k;pick[k]=+b.dataset.j;document.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>x.classList.remove("sel"));b.classList.add("sel")});
+$("#sub").onclick=()=>{
+const btn=$("#sub");
+if(btn.dataset.l){open(i);return}
+if(Object.keys(pick).length<d.quiz.length){$("#res").innerHTML=`<p class="fb">Please answer all questions first.</p>`;return}
+let sc=0;
+d.quiz.forEach((q,k)=>{const ok=pick[k]===q.a;if(ok)sc++;
+document.querySelectorAll(`.opt[data-k="${k}"]`).forEach(x=>{const j=+x.dataset.j;if(j===q.a)x.classList.add("right");else if(j===pick[k])x.classList.add("wrong")});
+$("#fb"+k).textContent=(ok?"✓ Correct. ":"✗ Not quite. ")+q.e});
+const pass=sc>=2;if(pass)S.done[i]=true;S.sc[i]=Math.max(S.sc[i]||0,sc);save();
+$("#res").innerHTML=`<div class="card ${pass?"":"warn"}"><b>${pass?"Well done!":"Review and retry."}</b> You scored ${sc}/${d.quiz.length}. ${pass?(i<D.length-1?"Day "+(i+2)+" unlocks "+(unlocked(i+1)?"now.":fmt(i+1)+"."):"You have completed the course."):"Re-read the notes and try again."}</div>`;
+btn.dataset.l=1;btn.textContent="Retake quiz";
+};
+}
+home();
+</script></body></html>
